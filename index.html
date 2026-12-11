@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Flight Checklist LiDAR</title>
+<meta name="claude:search" content="Checklist penerbangan drone LiDAR untuk dipakai di HP: centang pemeriksaan sebelum dan sesudah terbang, isi detail penerbangan, simpan riwayat di perangkat, lalu salin sebagai teks. Mirip form kertas flight checklist sensor LiDAR.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-title" content="Checklist Drone">
+<style>
+:root{--bg:#fff;--surf:#fff;--ink:#000;--mute:#2f3c44;--line:#7a8a93;--acc:#07564e;--acc-ink:#fff;--warn:#a13f00;--done:#cfeee5;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:120px;color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Barlow,system-ui,-apple-system,sans-serif;padding-bottom:96px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surf);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--surf);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:baseline;justify-content:space-between;padding:10px 16px 6px}
+h1{font:700 20px/1.1 "Barlow Semi Condensed",Barlow,sans-serif;margin:0}
+.cnt{font-size:14px;color:var(--mute)}
+.bar{height:4px;background:var(--line)}.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
+nav{display:flex}
+nav button{flex:1;padding:12px;background:none;border:0;border-bottom:3px solid transparent;font:600 16px Barlow,sans-serif;color:var(--mute)}
+nav button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--acc)}
+main{max-width:640px;margin:0 auto}
+section{margin:18px 0 0;border-top:4px solid var(--ink);background:var(--surf)}
+section h2{display:flex;justify-content:space-between;align-items:center;margin:0;padding:12px 16px 8px;font:700 19px "Barlow Semi Condensed",Barlow,sans-serif}
+.all{font:500 14px Barlow,sans-serif;color:var(--acc);background:none;border:1px solid var(--line);border-radius:6px;padding:6px 10px}
+.fl{display:block;padding:6px 16px}
+.fl>span{display:block;font-size:14px;color:var(--mute);margin-bottom:3px}
+.row{display:flex;gap:8px;align-items:center}
+input[type=text],input[type=date],input[type=time],select,textarea{width:100%;min-height:48px;padding:10px 12px;font:17px Barlow,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:6px}
+textarea{min-height:90px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.u{min-width:34px;color:var(--mute);font-size:15px}
+.now{flex:none;min-height:48px;padding:0 14px;font:600 15px Barlow,sans-serif;background:var(--acc);color:var(--acc-ink);border:0;border-radius:6px}
+.ck{display:flex;align-items:center;gap:14px;min-height:54px;padding:6px 16px;border-top:1px solid var(--line);cursor:pointer}
+.ck input{position:absolute;opacity:0;width:1px;height:1px}
+.box{flex:none;width:28px;height:28px;border:2px solid var(--ink);border-radius:5px;display:grid;place-items:center}
+.ck input:checked+.box{background:var(--acc);border-color:var(--acc)}
+.ck input:checked+.box::after{content:"";width:8px;height:14px;border:solid var(--acc-ink);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.ck input:focus-visible+.box{outline:3px solid var(--acc);outline-offset:2px}
+.ck:has(input:checked){background:var(--done)}
+.sub{padding:10px 16px 2px;font:600 13px Barlow,sans-serif;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:6px 16px 14px}
+.chips label{display:flex;align-items:center;gap:6px;padding:10px 12px;border:1px solid var(--line);border-radius:20px;font-size:15px}
+.chips label:has(input:checked){background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.foot{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--surf);border-top:1px solid var(--line)}
+.foot button{min-height:50px;font:600 17px Barlow,sans-serif;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 16px}
+.foot .pri{flex:1;background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.hi{background:var(--surf);border-top:1px solid var(--line);padding:12px 16px}
+.hi b{font:700 18px "Barlow Semi Condensed",Barlow,sans-serif}
+.hi p{margin:2px 0 8px;color:var(--mute);font-size:15px}
+.hi pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);padding:10px;border-radius:6px;font:13px/1.5 ui-monospace,Menlo,monospace;max-height:280px;overflow:auto}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.acts button{min-height:44px;padding:0 14px;font:600 15px Barlow,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px}
+.acts .del{color:var(--warn)}
+.empty{padding:40px 24px;text-align:center;color:var(--mute)}
+.tools{padding:14px 16px 0;display:flex;gap:8px;flex-wrap:wrap}
+.tools button{min-height:44px;padding:0 14px;font:600 15px Barlow,sans-serif;border:1px solid var(--acc);background:none;color:var(--acc);border-radius:6px}
+#toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+#toast.on{opacity:1}
+#warn{display:none;margin:12px 16px 0;padding:10px 12px;border:1px solid var(--warn);color:var(--warn);border-radius:6px;font-size:14px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd"><h1>Flight Checklist LiDAR</h1><span class="cnt" id="cnt"></span></div>
+  <div class="bar"><i id="prog"></i></div>
+  <nav role="tablist"><button role="tab" id="tF" aria-selected="true">Form</button><button role="tab" id="tH" aria-selected="false">Riwayat</button></nav>
+</header>
+<main>
+  <div id="warn">Penyimpanan di browser ini tidak aktif. Data tidak akan tersimpan setelah halaman ditutup, jadi salin teksnya sebelum keluar.</div>
+  <div id="vForm"></div>
+  <div id="vHist" class="hidden"></div>
+</main>
+<div class="foot" id="foot"><button id="bReset">Reset</button><button class="pri" id="bSave">Simpan penerbangan</button></div>
+<div id="toast"></div>
+<script>
+const S=[
+{t:'1. Flight Details',f:[['date','Day / Date','date'],['drone','Drone Type'],['flightNo','Flight No.'],['batNo','Battery No.'],['batSet','Battery Set'],['batLed','Battery LED','number','Bar'],['rpic','RPIC'],['loc','Location'],['cam1','Camera / Sensor 1'],['cam2','Camera / Sensor 2'],['rp','RP']]},
+{t:'2. Mission Plan',f:[['brief','Mission Brief'],['aoi','AOI Mission','check'],['topAlt','Top Altitude','number','m'],['lap','Side Lap / Over Lap','text','%']]},
+{t:'3. Pre-flight Drone Checks: RPIC',f:[['pPhys','Platform Physics/Leg/Arm','check'],['pTx','Set Transmitter and GCS (RC)','check'],['pProp','Propeller - Perfect Condition','check'],['pMotor','Motor Condition','check'],['pBatPhys','Battery Physics','check'],['pSd','SD Card Inserted','check'],['pGimGuard','Gimbal Guard Removed','check'],['pRc','RC Power Up','check'],['pMove','UAV Move To Take-off Position','check'],['pUav','UAV Power Up','check'],['pCompass','Compass Calibrate','check'],['pGimFree','Gimbal Free To Move','check'],['pMode','Flight Mode (P/N)','check'],['pHome','Home Point Set','check'],['pAlt','Alternate Landing','check'],['weather','Weather Condition'],['wind','Wind Speed (Max 8 m/s)','number','m/s'],['vis','Visibility','number','Km'],['gtf','Good To Fly','check'],['obst','Obstacle'],['sdRem','SD Card Remaining'],['uavBat','UAV Battery %','number','%'],['rcBat','RC Battery %','number','%'],['gps','GPS Satellite (Min 10 Sats)','number','Sats'],['rth','RTH - Altitude Set','number','m'],['rtk','RTK Base Station Connection'],['comm','Check Commercial Flight','check']]},
+{t:'4. Camera - Sensor',f:[['cPhys','Camera Physics','check'],['cLidar','Initialize Lidar','check'],['cTest','Test Camera Set','check'],['cSet','Camera Setting Complete','check'],['cRec','Camera Recording','check'],['cHover','Hover Flight','check'],['cReady','All Set Ready To Take-off','check'],['takeoff','TAKE-OFF','check'],['toT','Take-off Time','time']]},
+{t:'5. Post-flight Checks',f:[['qClear','Clear Landing Area','check'],['landT','Landing Time','time'],['qPhys','Platform Physics/Leg/Arm','check'],['motorT','Motor Temperature','number','°C'],['batV','Battery Voltage','number','v'],['batPct','Battery %','number','%'],['batCyc','Battery Cycle','number'],['photos','Number Capture Photos','number'],['area','Covered Map Area','number','ha'],['fch','Flight Characteristic','sel','',['Normal','Windy','Unstable']],['qUav','Turn Off UAV','check'],['qRc','Turn Off RC','check'],['qDl','Download Data/Photos','check']]},
+{t:'6. Flight Summary',f:[['dur','Flight Duration','text','menit'],['spent','Spent','number','%'],['dist','Flight Distance','number','m'],['landV','Landing Battery Voltage','number','v'],['rem','Remarks','area']]}
+];
+const ST=['Perfect Mission','Incident','Failed Take-off','Early RTH','Hard landing','Crashed'];
+const KEEP=['date','drone','rpic','loc','cam1','cam2','rp','batSet','brief','topAlt','lap'];
+const $=s=>document.querySelector(s);
+let D={},H=[],view='form',storeOk=true;
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){storeOk=false;$('#warn').style.display='block'}}};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function fld(f){const[k,l,t,u,o]=f;
+ if(t==='check')return `<label class="ck"><input type="checkbox" data-k="${k}"><span class="box"></span><span>${l}</span></label>`;
+ let i;
+ if(t==='sel')i=`<select data-k="${k}" aria-label="${l}"><option value="">Pilih</option>${o.map(x=>`<option>${x}</option>`).join('')}</select>`;
+ else if(t==='area')i=`<textarea data-k="${k}" aria-label="${l}"></textarea>`;
+ else if(t==='time')i=`<div class="row"><input type="time" data-k="${k}" aria-label="${l}"><button type="button" class="now" data-now="${k}">Sekarang</button></div>`;
+ else if(t==='date')i=`<input type="date" data-k="${k}" aria-label="${l}">`;
+ else i=`<div class="row"><input type="text" enterkeyhint="next" ${t==='number'?'inputmode="decimal"':''} data-k="${k}" aria-label="${l}" autocomplete="off">${u?`<span class="u">${u}</span>`:''}</div>`;
+ return `<div class="fl"><span>${l}</span>${i}</div>`}
+function build(){
+ $('#vForm').innerHTML=S.map((s,n)=>`<section data-s="${n}"><h2>${s.t}${s.f.some(f=>f[2]==='check')?`<button type="button" class="all" data-all="${n}">Centang semua</button>`:''}</h2>${s.f.map(fld).join('')}${n===5?`<div class="sub">Hasil misi</div><div class="chips">${ST.map(x=>`<label><input type="radio" name="st" value="${x}" data-k="status"> ${x}</label>`).join('')}</div>`:''}</section>`).join('');
+ fill()}
+function fill(){document.querySelectorAll('#vForm [data-k]').forEach(e=>{const v=D[e.dataset.k];if(e.type==='checkbox')e.checked=!!v;else if(e.type==='radio')e.checked=v===e.value;else e.value=v||''});prog()}
+function prog(){const c=[...document.querySelectorAll('#vForm input[type=checkbox]')];const d=c.filter(x=>x.checked).length;$('#cnt').textContent=d+' / '+c.length+' dicentang';$('#prog').style.width=(c.length?d/c.length*100:0)+'%'}
+function dur(){const set=(k,v)=>{D[k]=v;const e=document.querySelector('[data-k="'+k+'"]');if(e)e.value=v};const n=v=>parseFloat(String(v||'').replace(',','.'));
+ if(D.toT&&D.landT){const a=D.toT.split(':'),b=D.landT.split(':');let m=(+b[0]*60+ +b[1])-(+a[0]*60+ +a[1]);if(m<0)m+=1440;set('dur',String(m))}
+ const u=n(D.uavBat),p=n(D.batPct);if(!isNaN(u)&&!isNaN(p))set('spent',String(Math.round((u-p)*10)/10));
+ if(D.batV)set('landV',D.batV)}
+let tm;function saveDraft(){clearTimeout(tm);tm=setTimeout(()=>ls.set('fcl_draft',D),300)}
+function onIn(e){const k=e.target.dataset&&e.target.dataset.k;if(!k)return;const t=e.target;D[k]=t.type==='checkbox'?t.checked:t.value;dur();prog();saveDraft()}
+document.addEventListener('input',onIn);document.addEventListener('change',onIn);
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.now){const d=new Date(),v=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');D[b.dataset.now]=v;document.querySelector(`[data-k="${b.dataset.now}"]`).value=v;dur();saveDraft()}
+ else if(b.dataset.all!==undefined){const s=document.querySelector(`[data-s="${b.dataset.all}"]`);const c=[...s.querySelectorAll('input[type=checkbox]')];const on=c.some(x=>!x.checked);c.forEach(x=>{x.checked=on;D[x.dataset.k]=on});prog();saveDraft()}
+ else if(b.dataset.open){const r=H.find(x=>x.id==b.dataset.open);if(r){D=JSON.parse(JSON.stringify(r));ls.set('fcl_draft',D);fill();show('form');toast('Dimuat untuk diedit')}}
+ else if(b.dataset.copy){const r=H.find(x=>x.id==b.dataset.copy);copy(toText(r))}
+ else if(b.dataset.share){const r=H.find(x=>x.id==b.dataset.share);if(navigator.share)navigator.share({text:toText(r)}).catch(()=>{});else copy(toText(r))}
+ else if(b.dataset.del){if(b.dataset.arm){H=H.filter(x=>x.id!=b.dataset.del);ls.set('fcl_hist',H);hist()}else{b.dataset.arm=1;b.textContent='Yakin hapus?';setTimeout(()=>{b.dataset.arm='';b.textContent='Hapus'},3000)}}
+ else if(b.id==='copyAll'){copy(H.filter(x=>x.date===today()).map(toText).join('\n\n--------------------\n\n')||'Belum ada penerbangan hari ini.')}
+});
+function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function toText(r){const o=[];S.forEach(s=>{o.push('== '+s.t+' ==');s.f.forEach(f=>{const v=r[f[0]];if(f[2]==='check')o.push((v?'[x] ':'[ ] ')+f[1]);else if(v)o.push(f[1]+': '+v+(f[3]&&f[2]!=='sel'?' '+f[3]:''))});if(s.t[0]==='6'&&r.status)o.push('Hasil misi: '+r.status)});return o.join('\n')}
+function copy(t){const done=()=>toast('Teks disalin');const fb=()=>{const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){toast('Tekan lama teks lalu pilih Salin')}a.remove()};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,fb);else fb()}
+function hist(){const el=$('#vHist');
+ if(!H.length){el.innerHTML='<div class="empty">Belum ada penerbangan tersimpan.<br>Isi form lalu ketuk Simpan penerbangan.</div>';return}
+ const hasToday=H.some(x=>x.date===today());
+ el.innerHTML=`<div class="tools"><button id="copyAll">Salin semua penerbangan hari ini</button></div>`+H.slice().reverse().map(r=>`<div class="hi"><b>Flight ${esc(r.flightNo||'-')}</b> ${r.status?'('+esc(r.status)+')':''}<p>${esc(r.date||'tanpa tanggal')}, ${esc(r.loc||'lokasi kosong')}${r.dur?', '+esc(r.dur)+' menit':''}</p><details><summary>Lihat isi</summary><pre>${esc(toText(r))}</pre></details><div class="acts"><button data-copy="${r.id}">Salin teks</button>${navigator.share?`<button data-share="${r.id}">Bagikan</button>`:''}<button data-open="${r.id}">Edit</button><button class="del" data-del="${r.id}">Hapus</button></div></div>`).join('')}
+function show(v){view=v;$('#vForm').classList.toggle('hidden',v!=='form');$('#vHist').classList.toggle('hidden',v!=='hist');$('#foot').classList.toggle('hidden',v!=='form');$('#tF').setAttribute('aria-selected',v==='form');$('#tH').setAttribute('aria-selected',v==='hist');if(v==='hist')hist();window.scrollTo(0,0)}
+$('#tF').onclick=()=>show('form');$('#tH').onclick=()=>show('hist');
+const FL='#vForm input[type=text],#vForm input[type=date],#vForm input[type=time],#vForm select,#vForm textarea';
+function goNext(t){const l=[...document.querySelectorAll(FL)];const n=l[l.indexOf(t)+1];if(n){n.focus();n.scrollIntoView({block:'center'})}else t.blur()}
+document.addEventListener('keydown',e=>{const t=e.target;if(e.key!=='Enter'||!t.matches||!t.matches(FL)||t.tagName==='TEXTAREA')return;e.preventDefault();goNext(t)});
+function fresh(from){const n={date:today()};if(from)KEEP.forEach(k=>{if(from[k])n[k]=from[k]});if(from&&/^\d+$/.test(from.flightNo||''))n.flightNo=String(+from.flightNo+1);return n}
+$('#bSave').onclick=()=>{
+ if(!D.id)D.id=Date.now();
+ const i=H.findIndex(x=>x.id===D.id);const rec=JSON.parse(JSON.stringify(D));
+ if(i>=0)H[i]=rec;else H.push(rec);
+ ls.set('fcl_hist',H);D=fresh(rec);ls.set('fcl_draft',D);fill();show('hist');toast('Penerbangan tersimpan')};
+let rArm=0;
+$('#bReset').onclick=function(){if(rArm){D=fresh();ls.set('fcl_draft',D);fill();rArm=0;this.textContent='Reset';toast('Form dikosongkan')}else{rArm=1;this.textContent='Yakin?';setTimeout(()=>{rArm=0;this.textContent='Reset'},3000)}};
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800)}
+H=ls.get('fcl_hist')||[];D=ls.get('fcl_draft')||fresh(H[H.length-1]);if(!D.date)D.date=today();
+build();
+</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))</script>
+</body>
+</html>
